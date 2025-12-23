@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-conditioning-db"
+version = "0.1.0"
+description = "Pre-compute and load CLIP text embeddings for ComfyUI using LMDB database"
+readme = "ComfyUI_ConditioningDB/README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.8"
+authors = [
+    {name = "mpmelo", email = "mpmelo@gmail.com"}
+]
+keywords = ["comfyui", "clip", "conditioning", "embeddings", "lmdb", "stable-diffusion"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Graphics",
+]
+
+dependencies = [
+    "torch>=1.11.0",
+    "transformers>=4.20.0",
+    "lmdb>=1.3.0",
+    "safetensors>=0.3.0",
+    "tqdm>=4.64.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=0.991",
+]
+
+[project.urls]
+Homepage = "https://github.com/mpmelo/comfyui-conditioning-db"
+Issues = "https://github.com/mpmelo/comfyui-conditioning-db/issues"
+
+[project.scripts]
+precompute-clips = "precompute_clips:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ComfyUI_ConditioningDB*"]
+
+[tool.setuptools.package-data]
+"ComfyUI_ConditioningDB" = ["*.md"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --tb=short"
